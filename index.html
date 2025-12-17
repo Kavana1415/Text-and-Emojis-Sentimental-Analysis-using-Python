@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emoji Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+   
+
+
+<div class="container">
+    <h1>😊 Emoji & Text Sentiment Analyzer</h1>
+
+    <form method="POST">
+        <input type="text" name="text" placeholder="Enter text or emoji 😊😠😭" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+<div class="result" id="result-box">
+    <h2>Result</h2>
+    <p><strong>Input:</strong> {{ result.input }}</p>
+    <p><strong>Sentiment:</strong> {{ result.sentiment }} {{ result.emoji }}</p>
+
+    <div class="bars">
+        <p>😊 Positive: {{ result.positive }}%</p>
+        <p>😐 Neutral: {{ result.neutral }}%</p>
+        <p>😠 Negative: {{ result.negative }}%</p>
+    </div>
+</div>
+<script>
+    // Add pop-up animation
+    const box = document.getElementById('result-box');
+    box.classList.add('pop-up');
+</script>
+{% endif %}
+
+</div>
+
+</body>
+</html>
